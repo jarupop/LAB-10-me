@@ -2,10 +2,15 @@
 #include<iomanip> //For using setw(), setprecision(), ...
 using namespace std;
 
-int main(){	
+int main(){
+        int day=1;
+    double balance,interest,payment;
 	cout << "Enter initial loan: ";
+	cin >> balance;
 	cout << "Enter interest rate per year (%): ";
+	cin >> interest;
 	cout << "Enter amount you can pay per year: ";
+	cin >> payment;
 
 	//use 'setw' to set width of table and 'left' to set left-alignment
 	//you can change input argument of 'setw()' to see the effect
@@ -20,14 +25,20 @@ int main(){
 	
 	//use 'fixed' and 'setprecision' to fix the number of decimal digits for displaying
 	//you can change input argument of 'setprecision()' to see the effect
+	while(balance > 0){
 	cout << fixed << setprecision(2); 
-	cout << setw(13) << left << 1; 
-	cout << setw(13) << left << 1000.0;
-	cout << setw(13) << left << 50.0;
-	cout << setw(13) << left << 1050.0;
-	cout << setw(13) << left << 100.0;
-	cout << setw(13) << left << 950.0;
+	cout << setw(13) << left << day; 
+	cout << setw(13) << left << balance;
+	cout << setw(13) << left << balance*interest/100;
+	cout << setw(13) << left << balance+(balance*interest/100);
+	if(payment < (balance+(balance*interest/100))){cout << setw(13) << left << payment;}
+	else{cout << setw(13) << left <<balance+(balance*interest/100);}
+	if(balance+(balance*interest/100)-payment > 0){cout << setw(13) << left << balance+(balance*interest/100)-payment;}
+	else{cout << setw(13) << left << "0.00";}
 	cout << "\n";	
 	
+	day++;
+	balance =balance+(balance*interest/100)-payment;
+	}
 	return 0;
 }
