@@ -2,6 +2,18 @@
 using namespace std;
 
 //Write the function printO() here
+//ขอให้เติมมาเฉพาะ function printO() โดยที่ไม่ต้องเติม function main() มาในช่องนี้
+void printO(int M,int N){
+    if(M<=0 or N<=0){ cout << "Invalid input";}
+    else{
+        for(int i=0; i<M;i++){
+            for(int l=0; l<N;l++){
+            cout << 'O';
+        };
+        cout << "\n";
+    }
+    }
+}
 
 int main(){
 	
