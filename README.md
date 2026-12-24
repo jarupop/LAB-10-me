@@ -1,2 +1,2 @@
-# NAME:
-# STUDENT ID:
+# NAME:จารุภพ ต๊ะมา
+# STUDENT ID:690610672
